@@ -14,10 +14,15 @@ LINE = (
 
 
 def main() -> None:
+    # Self-check the competition gate before writing: 1-200 characters,
+    # non-blank, a single line.
+    line = LINE.strip()
+    assert 1 <= len(line) <= 200, f"entry is {len(line)} chars, gate is 1-200"
+    assert "\n" not in line, "entry must be a single line"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
